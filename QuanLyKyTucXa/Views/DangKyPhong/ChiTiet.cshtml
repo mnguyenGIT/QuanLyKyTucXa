@@ -1,0 +1,60 @@
+﻿@model QuanLyKyTucXa.Models.DangKyPhong
+@using QuanLyKyTucXa.Models
+@{
+    ViewData["Title"] = "Chi Tiet Dang Ky";
+    Layout = "_BoCuc";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-7">
+        <div class="card shadow-sm">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0">Chi Tiet Dang Ky Phong</h5>
+            </div>
+            <div class="card-body">
+                <dl class="row">
+                    <dt class="col-sm-4">Sinh Vien</dt>
+                    <dd class="col-sm-8">@Model.SinhVien?.HoTen (@Model.SinhVien?.MaSV)</dd>
+
+                    <dt class="col-sm-4">Phong</dt>
+                    <dd class="col-sm-8">@Model.Phong?.MaPhong — Tang @Model.Phong?.Tang</dd>
+
+                    <dt class="col-sm-4">Ngay Dang Ky</dt>
+                    <dd class="col-sm-8">@Model.NgayDangKy.ToString("dd/MM/yyyy HH:mm")</dd>
+
+                    <dt class="col-sm-4">Ngay Duyet</dt>
+                    <dd class="col-sm-8">@(Model.NgayDuyet?.ToString("dd/MM/yyyy HH:mm") ?? "-")</dd>
+
+                    <dt class="col-sm-4">Trang Thai</dt>
+                    <dd class="col-sm-8">
+                        @{
+                            var badge = Model.TrangThai switch
+                            {
+                                TrangThaiDangKy.ChoDuyet => "badge bg-warning text-dark",
+                                TrangThaiDangKy.DaDuyet => "badge bg-success",
+                                TrangThaiDangKy.TuChoi => "badge bg-danger",
+                                _ => "badge bg-secondary"
+                            };
+                        }
+                        <span class="@badge">@Model.TrangThai</span>
+                    </dd>
+
+                    @if (!string.IsNullOrEmpty(Model.GhiChu))
+                    {
+                        <dt class="col-sm-4">Ghi Chu</dt>
+                        <dd class="col-sm-8">@Model.GhiChu</dd>
+                    }
+
+                    @if (!string.IsNullOrEmpty(Model.LyDoTuChoi))
+                    {
+                        <dt class="col-sm-4">Ly Do Tu Choi</dt>
+                        <dd class="col-sm-8 text-danger">@Model.LyDoTuChoi</dd>
+                    }
+                </dl>
+            </div>
+            <div class="card-footer">
+                <a asp-action="Index" class="btn btn-secondary">Quay Lai</a>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,89 @@
+﻿@model List<QuanLyKyTucXa.Models.DangKyPhong>
+@using QuanLyKyTucXa.Models
+@{
+    ViewData["Title"] = "Dang Ky Phong Cua Toi";
+    Layout = "_BoCuc";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h4>Dang Ky Phong Cua Toi</h4>
+    @if (!Model.Any(dk => dk.TrangThai == TrangThaiDangKy.ChoDuyet || dk.TrangThai == TrangThaiDangKy.DaDuyet))
+    {
+        <a asp-action="TaoDangKySV" class="btn btn-primary">+ Dang Ky Phong</a>
+    }
+</div>
+
+@if (TempData["ThanhCong"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show">
+        @TempData["ThanhCong"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+@if (TempData["Loi"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show">
+        @TempData["Loi"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">
+        Ban chua co dang ky phong nao.
+        <a asp-action="TaoDangKySV" class="alert-link">Dang ky ngay</a>
+    </div>
+}
+else
+{
+    <div class="card">
+        <div class="card-body p-0">
+            <table class="table table-hover mb-0">
+                <thead class="table-primary">
+                    <tr>
+                        <th>Phong</th>
+                        <th>Tang</th>
+                        <th>Ngay Dang Ky</th>
+                        <th>Ngay Duyet</th>
+                        <th>Trang Thai</th>
+                        <th>Ghi Chu</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var dk in Model)
+                    {
+                        <tr>
+                            <td>@dk.Phong?.MaPhong</td>
+                            <td>Tang @dk.Phong?.Tang</td>
+                            <td>@dk.NgayDangKy.ToString("dd/MM/yyyy HH:mm")</td>
+                            <td>@(dk.NgayDuyet?.ToString("dd/MM/yyyy") ?? "-")</td>
+                            <td>
+                                @{
+                                    var badge = dk.TrangThai switch
+                                    {
+                                        TrangThaiDangKy.ChoDuyet => "badge bg-warning text-dark",
+                                        TrangThaiDangKy.DaDuyet => "badge bg-success",
+                                        TrangThaiDangKy.TuChoi => "badge bg-danger",
+                                        _ => "badge bg-secondary"
+                                    };
+                                }
+                                <span class="@badge">@dk.TrangThai</span>
+                            </td>
+                            <td>
+                                @if (!string.IsNullOrEmpty(dk.LyDoTuChoi))
+                                {
+                                    <span class="text-danger">@dk.LyDoTuChoi</span>
+                                }
+                                else
+                                {
+                                    @(dk.GhiChu ?? "-")
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}

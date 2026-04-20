@@ -1,0 +1,171 @@
+﻿@model QuanLyKyTucXa.ViewModels.BaoCaoVM
+@{
+    ViewData["Title"] = "Xuat Bao Cao";
+    Layout = "_BoCuc";
+}
+
+<h4 class="mb-4">Xuat Bao Cao Excel</h4>
+
+<div class="row g-3">
+
+    <!-- Bao cao sinh vien -->
+    <div class="col-md-6">
+        <div class="card h-100 shadow-sm">
+            <div class="card-header bg-primary text-white">
+                <h6 class="mb-0">Danh Sach Sinh Vien</h6>
+            </div>
+            <div class="card-body">
+                <p class="text-muted small">Xuat toan bo danh sach sinh vien hien co trong he thong.</p>
+            </div>
+            <div class="card-footer">
+                <form asp-action="XuatSinhVien" method="post">
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="btn btn-primary w-100">
+                        Xuat Excel
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bao cao phong -->
+    <div class="col-md-6">
+        <div class="card h-100 shadow-sm">
+            <div class="card-header bg-success text-white">
+                <h6 class="mb-0">Danh Sach Phong</h6>
+            </div>
+            <div class="card-body">
+                <p class="text-muted small">Xuat toan bo danh sach phong kem trang thai va so luong hien tai.</p>
+            </div>
+            <div class="card-footer">
+                <form asp-action="XuatPhong" method="post">
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="btn btn-success w-100">
+                        Xuat Excel
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bao cao dang ky theo ky -->
+    <div class="col-md-6">
+        <div class="card h-100 shadow-sm">
+            <div class="card-header bg-warning">
+                <h6 class="mb-0">Bao Cao Dang Ky Phong Theo Ky</h6>
+            </div>
+            <div class="card-body">
+                <form asp-action="XuatDangKy" method="post" id="formDangKy">
+                    @Html.AntiForgeryToken()
+                    <div class="mb-3">
+                        <label class="form-label">Loai Bao Cao</label>
+                        <select name="LoaiBaoCao" class="form-select" id="loaiDK"
+                                onchange="capNhatForm('DK')">
+                            <option value="thang">Theo Thang</option>
+                            <option value="hocky">Theo Hoc Ky</option>
+                            <option value="nam">Theo Nam</option>
+                        </select>
+                    </div>
+                    <div class="row g-2">
+                        <div class="col" id="thangDK">
+                            <label class="form-label">Thang</label>
+                            <select name="Thang" class="form-select">
+                                @for (int i = 1; i <= 12; i++)
+                                {
+                                    <option value="@i" selected="@(i == DateTime.Now.Month)">Thang @i</option>
+                                }
+                            </select>
+                        </div>
+                        <div class="col d-none" id="hockyDK">
+                            <label class="form-label">Hoc Ky</label>
+                            <select name="HocKy" class="form-select">
+                                <option value="1">Hoc Ky 1</option>
+                                <option value="2">Hoc Ky 2</option>
+                            </select>
+                        </div>
+                        <div class="col">
+                            <label class="form-label">Nam</label>
+                            <select name="Nam" class="form-select">
+                                @for (int y = DateTime.Now.Year; y >= DateTime.Now.Year - 5; y--)
+                                {
+                                    <option value="@y" selected="@(y == DateTime.Now.Year)">@y</option>
+                                }
+                            </select>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="card-footer">
+                <button type="submit" form="formDangKy" class="btn btn-warning w-100">
+                    Xuat Excel
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bao cao tong hop -->
+    <div class="col-md-6">
+        <div class="card h-100 shadow-sm">
+            <div class="card-header bg-danger text-white">
+                <h6 class="mb-0">Bao Cao Tong Hop</h6>
+            </div>
+            <div class="card-body">
+                <form asp-action="XuatTongHop" method="post" id="formTongHop">
+                    @Html.AntiForgeryToken()
+                    <div class="mb-3">
+                        <label class="form-label">Loai Bao Cao</label>
+                        <select name="LoaiBaoCao" class="form-select" id="loaiTH"
+                                onchange="capNhatForm('TH')">
+                            <option value="thang">Theo Thang</option>
+                            <option value="hocky">Theo Hoc Ky</option>
+                            <option value="nam">Theo Nam</option>
+                        </select>
+                    </div>
+                    <div class="row g-2">
+                        <div class="col" id="thangTH">
+                            <label class="form-label">Thang</label>
+                            <select name="Thang" class="form-select">
+                                @for (int i = 1; i <= 12; i++)
+                                {
+                                    <option value="@i" selected="@(i == DateTime.Now.Month)">Thang @i</option>
+                                }
+                            </select>
+                        </div>
+                        <div class="col d-none" id="hockyTH">
+                            <label class="form-label">Hoc Ky</label>
+                            <select name="HocKy" class="form-select">
+                                <option value="1">Hoc Ky 1</option>
+                                <option value="2">Hoc Ky 2</option>
+                            </select>
+                        </div>
+                        <div class="col">
+                            <label class="form-label">Nam</label>
+                            <select name="Nam" class="form-select">
+                                @for (int y = DateTime.Now.Year; y >= DateTime.Now.Year - 5; y--)
+                                {
+                                    <option value="@y" selected="@(y == DateTime.Now.Year)">@y</option>
+                                }
+                            </select>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="card-footer">
+                <button type="submit" form="formTongHop" class="btn btn-danger w-100">
+                    Xuat Excel
+                </button>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+@section Scripts {
+    <script>
+        function capNhatForm(loai) {
+            const val = document.getElementById('loai' + loai).value;
+            document.getElementById('thang' + loai).classList.toggle('d-none', val !== 'thang');
+            document.getElementById('hocky' + loai).classList.toggle('d-none', val !== 'hocky');
+        }
+    </script>
+}

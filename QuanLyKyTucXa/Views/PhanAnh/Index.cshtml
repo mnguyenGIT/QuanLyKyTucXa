@@ -1,0 +1,133 @@
+﻿@model List<QuanLyKyTucXa.Models.PhanAnh>
+@using QuanLyKyTucXa.Models
+@{
+    ViewData["Title"] = "Quan Ly Phan Anh";
+    Layout = "_BoCuc";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h4>Quan Ly Phan Anh</h4>
+    <a asp-action="TaoPhanAnh" class="btn btn-primary">+ Them Phan Anh</a>
+</div>
+
+@if (TempData["ThanhCong"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show">
+        @TempData["ThanhCong"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+@if (TempData["Loi"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show">
+        @TempData["Loi"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+<form asp-action="Index" method="get" class="mb-3">
+    <select name="trangThai" class="form-select" style="max-width:200px" onchange="this.form.submit()">
+        <option value="">Tat ca trang thai</option>
+        @foreach (TrangThaiPhanAnh tt in Enum.GetValues(typeof(TrangThaiPhanAnh)))
+        {
+            <option value="@((int)tt)" selected="@(ViewData["TrangThai"]?.ToString() == ((int)tt).ToString())">
+                @tt
+            </option>
+        }
+    </select>
+</form>
+
+<div class="card">
+    <div class="card-body p-0">
+        <table class="table table-hover mb-0">
+            <thead class="table-primary">
+                <tr>
+                    <th>Sinh Vien</th>
+                    <th>Tieu De</th>
+                    <th>Ngay Gui</th>
+                    <th>Trang Thai</th>
+                    <th class="text-center">Thao Tac</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (!Model.Any())
+                {
+                    <tr><td colspan="5" class="text-center text-muted py-4">Chua co phan anh nao</td></tr>
+                }
+                @foreach (var pa in Model)
+                {
+                    <tr>
+                        <td>@pa.SinhVien?.HoTen</td>
+                        <td>@pa.TieuDe</td>
+                        <td>@pa.NgayGui.ToString("dd/MM/yyyy HH:mm")</td>
+                        <td>
+                            @{
+                                var badge = pa.TrangThai switch
+                                {
+                                    TrangThaiPhanAnh.ChuaXuLy => "badge bg-danger",
+                                    TrangThaiPhanAnh.DangXuLy => "badge bg-warning text-dark",
+                                    TrangThaiPhanAnh.DaXuLy => "badge bg-success",
+                                    _ => "badge bg-secondary"
+                                };
+                            }
+                            <span class="@badge">@pa.TrangThai</span>
+                        </td>
+                        <td class="text-center">
+                            <a asp-action="ChiTiet" asp-route-id="@pa.Id" class="btn btn-sm btn-info text-white">Chi Tiet</a>
+                            @if (pa.TrangThai != TrangThaiPhanAnh.DaXuLy)
+                            {
+                                <button type="button" class="btn btn-sm btn-warning"
+                                        data-bs-toggle="modal" data-bs-target="#modalXuLy"
+                                        data-id="@pa.Id" data-trangthai="@((int)pa.TrangThai)">
+                                    Xu Ly
+                                </button>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Modal Xu Ly -->
+<div class="modal fade" id="modalXuLy" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <form asp-action="CapNhatXuLy" method="post">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="id" id="xuLyId" />
+                <div class="modal-header bg-warning">
+                    <h5 class="modal-title">Cap Nhat Xu Ly Phan Anh</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label">Trang Thai</label>
+                        <select name="trangThai" class="form-select">
+                            <option value="1">Dang Xu Ly</option>
+                            <option value="2">Da Xu Ly</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Phan Hoi</label>
+                        <textarea name="phanHoi" class="form-control" rows="3"
+                                  placeholder="Noi dung phan hoi cho sinh vien..."></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Huy</button>
+                    <button type="submit" class="btn btn-warning">Luu</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        document.getElementById('modalXuLy').addEventListener('show.bs.modal', function (e) {
+            document.getElementById('xuLyId').value = e.relatedTarget.dataset.id;
+        });
+    </script>
+}

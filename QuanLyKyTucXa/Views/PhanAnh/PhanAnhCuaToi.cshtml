@@ -1,0 +1,37 @@
+﻿@{
+    ViewData["Title"] = "Gui Phan Anh";
+    Layout = "_BoCuc";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-sm">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">Gui Phan Anh</h5>
+            </div>
+            <div class="card-body">
+                <form asp-action="GuiPhanAnh" method="post">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="SinhVienId" value="@ViewBag.SinhVienId" />
+
+                    <div class="mb-3">
+                        <label class="form-label">Tieu De *</label>
+                        <input name="TieuDe" class="form-control" required
+                               placeholder="Tom tat van de..." />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Noi Dung *</label>
+                        <textarea name="NoiDung" class="form-control" rows="5" required
+                                  placeholder="Mo ta chi tiet van de ban muon phan anh..."></textarea>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary">Gui</button>
+                        <a asp-action="PhanAnhCuaToi" class="btn btn-secondary">Huy</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

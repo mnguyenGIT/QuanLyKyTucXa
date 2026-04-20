@@ -1,0 +1,18 @@
+﻿# Build
+bin/
+obj/
+
+# Visual Studio
+.vs/
+*.user
+
+# Database local
+*.mdf
+*.ldf
+
+# Quan trong: an connection string that
+appsettings.Development.json
+
+# NuGet
+packages/
+*.nupkg

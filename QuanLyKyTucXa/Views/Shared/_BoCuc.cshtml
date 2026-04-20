@@ -1,0 +1,91 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Quan Ly Ky Tuc Xa</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand fw-bold" asp-controller="TrangChu" asp-action="Index">
+                🏠 KTX ICTU
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navMenu">
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    <ul class="navbar-nav me-auto">
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="SinhVien" asp-action="Index">Sinh Vien</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Phong" asp-action="Index">Phong</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="DangKyPhong" asp-action="Index">Dang Ky Phong</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="PhanAnh" asp-action="Index">Phan Anh</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="ThongKe" asp-action="Index">Thong Ke</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="BaoCao" asp-action="Index">Bao Cao</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="TaiKhoan" asp-action="DanhSachTaiKhoan">Tai Khoan</a>
+                            </li>
+                        }
+                        @if (User.IsInRole("SinhVien"))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="DangKyPhong" asp-action="DangKyCuaToi">Dang Ky Phong</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="PhanAnh" asp-action="PhanAnhCuaToi">Phan Anh Cua Toi</a>
+                            </li>
+                        }
+                    </ul>
+                    
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
+                                👤 @User.Identity.Name
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                <li>
+                                    <form asp-controller="TaiKhoan" asp-action="DangXuat" method="post">
+                                        @Html.AntiForgeryToken()
+                                        <button type="submit" class="dropdown-item text-danger">Dang Xuat</button>
+                                    </form>
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+                }
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        @RenderBody()
+    </div>
+
+    <footer class="mt-5 py-3 bg-light text-center text-muted">
+        <small>He Thong Quan Ly Ky Tuc Xa &copy; @DateTime.Now.Year</small>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

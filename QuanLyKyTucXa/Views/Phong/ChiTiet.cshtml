@@ -1,0 +1,58 @@
+﻿@model QuanLyKyTucXa.Models.Phong
+@using QuanLyKyTucXa.Models
+@{
+    ViewData["Title"] = "Chi Tiet Phong";
+    Layout = "_BoCuc";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-sm">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0">Chi Tiet Phong — @Model.MaPhong</h5>
+            </div>
+            <div class="card-body">
+                <dl class="row">
+                    <dt class="col-sm-5">Ma Phong</dt>
+                    <dd class="col-sm-7">@Model.MaPhong</dd>
+
+                    <dt class="col-sm-5">Tang</dt>
+                    <dd class="col-sm-7">Tang @Model.Tang</dd>
+
+                    <dt class="col-sm-5">Suc Chua</dt>
+                    <dd class="col-sm-7">@Model.SucChua nguoi</dd>
+
+                    <dt class="col-sm-5">So Nguoi Hien Tai</dt>
+                    <dd class="col-sm-7">@Model.SoNguoiHienTai nguoi</dd>
+
+                    <dt class="col-sm-5">So Cho Trong</dt>
+                    <dd class="col-sm-7">@Model.SoChoTrong cho</dd>
+
+                    <dt class="col-sm-5">Trang Thai</dt>
+                    <dd class="col-sm-7">
+                        @{
+                            var badgeClass = Model.TrangThai switch
+                            {
+                                TrangThaiPhong.ConTrong => "badge bg-success",
+                                TrangThaiPhong.DayPhong => "badge bg-danger",
+                                TrangThaiPhong.DangSuaChua => "badge bg-warning text-dark",
+                                _ => "badge bg-secondary"
+                            };
+                        }
+                        <span class="@badgeClass">@Model.TrangThai</span>
+                    </dd>
+
+                    <dt class="col-sm-5">Mo Ta</dt>
+                    <dd class="col-sm-7">@(Model.MoTa ?? "-")</dd>
+
+                    <dt class="col-sm-5">Ngay Tao</dt>
+                    <dd class="col-sm-7">@Model.NgayTao.ToString("dd/MM/yyyy")</dd>
+                </dl>
+            </div>
+            <div class="card-footer d-flex gap-2">
+                <a asp-action="ChinhSua" asp-route-id="@Model.Id" class="btn btn-warning">Chinh Sua</a>
+                <a asp-action="Index" class="btn btn-secondary">Quay Lai</a>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,62 @@
+﻿@model QuanLyKyTucXa.ViewModels.PhongVM
+@using QuanLyKyTucXa.Models
+@{
+    ViewData["Title"] = "Chinh Sua Phong";
+    Layout = "_BoCuc";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-sm">
+            <div class="card-header bg-warning">
+                <h5 class="mb-0">Chinh Sua Phong</h5>
+            </div>
+            <div class="card-body">
+                <form asp-action="ChinhSua" asp-route-id="@Model.Id" method="post">
+                    @Html.AntiForgeryToken()
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label asp-for="MaPhong" class="form-label">Ma Phong *</label>
+                            <input asp-for="MaPhong" class="form-control" />
+                            <span asp-validation-for="MaPhong" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="Tang" class="form-label">Tang *</label>
+                            <input asp-for="Tang" class="form-control" type="number" min="1" />
+                            <span asp-validation-for="Tang" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label asp-for="SucChua" class="form-label">Suc Chua *</label>
+                            <input asp-for="SucChua" class="form-control" type="number" min="1" />
+                            <span asp-validation-for="SucChua" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="SoNguoiHienTai" class="form-label">So Nguoi Hien Tai</label>
+                            <input asp-for="SoNguoiHienTai" class="form-control" type="number" min="0" />
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="TrangThai" class="form-label">Trang Thai</label>
+                        <select asp-for="TrangThai" class="form-select"
+                                asp-items="Html.GetEnumSelectList<TrangThaiPhong>()"></select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="MoTa" class="form-label">Mo Ta</label>
+                        <textarea asp-for="MoTa" class="form-control" rows="3"></textarea>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-warning">Cap Nhat</button>
+                        <a asp-action="Index" class="btn btn-secondary">Huy</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

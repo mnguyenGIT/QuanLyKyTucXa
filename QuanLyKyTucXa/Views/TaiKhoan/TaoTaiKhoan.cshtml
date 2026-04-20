@@ -1,0 +1,58 @@
+﻿@model QuanLyKyTucXa.ViewModels.TaoTaiKhoanVM
+@{
+    ViewData["Title"] = "Tao Tai Khoan Sinh Vien";
+    Layout = "_BoCuc";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-sm">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">Tao Tai Khoan Sinh Vien</h5>
+            </div>
+            <div class="card-body">
+                @if (!ViewData.ModelState.IsValid)
+                {
+                    <div class="alert alert-danger">@Html.ValidationSummary(false)</div>
+                }
+                <form asp-action="TaoTaiKhoan" method="post">
+                    @Html.AntiForgeryToken()
+
+                    <div class="mb-3">
+                        <label asp-for="SinhVienId" class="form-label">Chon Sinh Vien *</label>
+                        <select asp-for="SinhVienId" class="form-select"
+                                asp-items="ViewBag.DsSinhVien">
+                            <option value="">-- Chon sinh vien chua co tai khoan --</option>
+                        </select>
+                        <span asp-validation-for="SinhVienId" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Email" class="form-label">Email Dang Nhap *</label>
+                        <input asp-for="Email" class="form-control"
+                               placeholder="vd: sv001@ktx.edu.vn" />
+                        <span asp-validation-for="Email" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="MatKhau" class="form-label">Mat Khau *</label>
+                        <input asp-for="MatKhau" type="password" class="form-control"
+                               placeholder="Toi thieu 6 ky tu" />
+                        <span asp-validation-for="MatKhau" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="XacNhanMatKhau" class="form-label">Xac Nhan Mat Khau *</label>
+                        <input asp-for="XacNhanMatKhau" type="password" class="form-control" />
+                        <span asp-validation-for="XacNhanMatKhau" class="text-danger small"></span>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary">Tao Tai Khoan</button>
+                        <a asp-action="DanhSachTaiKhoan" class="btn btn-secondary">Huy</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

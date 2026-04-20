@@ -1,0 +1,53 @@
+﻿@model QuanLyKyTucXa.ViewModels.DangKyPhongVM
+@{
+    ViewData["Title"] = "Tao Dang Ky Phong";
+    Layout = "_BoCuc";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-sm">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">Tao Dang Ky Phong</h5>
+            </div>
+            <div class="card-body">
+                <form asp-action="TaoDangKy" method="post">
+                    @Html.AntiForgeryToken()
+
+                    @if (!ViewData.ModelState.IsValid)
+                    {
+                        <div class="alert alert-danger">@Html.ValidationSummary(false)</div>
+                    }
+
+                    <div class="mb-3">
+                        <label asp-for="SinhVienId" class="form-label">Sinh Vien *</label>
+                        <select asp-for="SinhVienId" class="form-select"
+                                asp-items="ViewBag.DsSinhVien">
+                            <option value="">-- Chon sinh vien --</option>
+                        </select>
+                        <span asp-validation-for="SinhVienId" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="PhongId" class="form-label">Phong *</label>
+                        <select asp-for="PhongId" class="form-select"
+                                asp-items="ViewBag.DsPhong">
+                            <option value="">-- Chon phong con trong --</option>
+                        </select>
+                        <span asp-validation-for="PhongId" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="GhiChu" class="form-label">Ghi Chu</label>
+                        <textarea asp-for="GhiChu" class="form-control" rows="3"></textarea>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary">Luu</button>
+                        <a asp-action="Index" class="btn btn-secondary">Huy</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

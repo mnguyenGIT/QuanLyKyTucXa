@@ -1,0 +1,62 @@
+﻿@model QuanLyKyTucXa.ViewModels.DangNhapVM
+@{
+    ViewData["Title"] = "Dang Nhap";
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dang Nhap - KTX Victory</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+</head>
+<body class="bg-light">
+    <div class="container">
+        <div class="row justify-content-center mt-5">
+            <div class="col-md-5">
+                <div class="card shadow">
+                    <div class="card-header bg-primary text-white text-center py-3">
+                        <h4 class="mb-0">🏠 KTX ICTU</h4>
+                        <title>Dang Nhap - KTX ICTU</title>>
+                    </div>
+                    <div class="card-body p-4">
+                        <h5 class="card-title text-center mb-4">Dang Nhap</h5>
+
+                        @if (!ViewData.ModelState.IsValid)
+                        {
+                            <div class="alert alert-danger">
+                                @Html.ValidationSummary(false)
+                            </div>
+                        }
+
+                        <form asp-action="DangNhap" method="post">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="returnUrl" value="@ViewData["ReturnUrl"]" />
+
+                            <div class="mb-3">
+                                <label asp-for="Email" class="form-label">Email</label>
+                                <input asp-for="Email" class="form-control" placeholder="example@ktx.edu.vn" />
+                                <span asp-validation-for="Email" class="text-danger small"></span>
+                            </div>
+
+                            <div class="mb-3">
+                                <label asp-for="MatKhau" class="form-label">Mat Khau</label>
+                                <input asp-for="MatKhau" class="form-control" placeholder="••••••••" />
+                                <span asp-validation-for="MatKhau" class="text-danger small"></span>
+                            </div>
+
+                            <div class="mb-3 form-check">
+                                <input asp-for="GhiNhoToi" class="form-check-input" />
+                                <label asp-for="GhiNhoToi" class="form-check-label">Ghi nho dang nhap</label>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary w-100">Dang Nhap</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

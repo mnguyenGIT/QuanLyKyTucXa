@@ -1,0 +1,60 @@
+﻿@model QuanLyKyTucXa.Models.PhanAnh
+@using QuanLyKyTucXa.Models
+@{
+    ViewData["Title"] = "Chi Tiet Phan Anh";
+    Layout = "_BoCuc";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-7">
+        <div class="card shadow-sm">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0">Chi Tiet Phan Anh</h5>
+            </div>
+            <div class="card-body">
+                <dl class="row">
+                    <dt class="col-sm-4">Sinh Vien</dt>
+                    <dd class="col-sm-8">@Model.SinhVien?.HoTen</dd>
+
+                    <dt class="col-sm-4">Tieu De</dt>
+                    <dd class="col-sm-8">@Model.TieuDe</dd>
+
+                    <dt class="col-sm-4">Noi Dung</dt>
+                    <dd class="col-sm-8">@Model.NoiDung</dd>
+
+                    <dt class="col-sm-4">Ngay Gui</dt>
+                    <dd class="col-sm-8">@Model.NgayGui.ToString("dd/MM/yyyy HH:mm")</dd>
+
+                    <dt class="col-sm-4">Trang Thai</dt>
+                    <dd class="col-sm-8">
+                        @{
+                            var badge = Model.TrangThai switch
+                            {
+                                TrangThaiPhanAnh.ChuaXuLy => "badge bg-danger",
+                                TrangThaiPhanAnh.DangXuLy => "badge bg-warning text-dark",
+                                TrangThaiPhanAnh.DaXuLy => "badge bg-success",
+                                _ => "badge bg-secondary"
+                            };
+                        }
+                        <span class="@badge">@Model.TrangThai</span>
+                    </dd>
+
+                    @if (!string.IsNullOrEmpty(Model.PhanHoi))
+                    {
+                        <dt class="col-sm-4">Phan Hoi</dt>
+                        <dd class="col-sm-8">@Model.PhanHoi</dd>
+                    }
+
+                    @if (Model.NgayXuLy.HasValue)
+                    {
+                        <dt class="col-sm-4">Ngay Xu Ly</dt>
+                        <dd class="col-sm-8">@Model.NgayXuLy.Value.ToString("dd/MM/yyyy HH:mm")</dd>
+                    }
+                </dl>
+            </div>
+            <div class="card-footer">
+                <a asp-action="Index" class="btn btn-secondary">Quay Lai</a>
+            </div>
+        </div>
+    </div>
+</div>

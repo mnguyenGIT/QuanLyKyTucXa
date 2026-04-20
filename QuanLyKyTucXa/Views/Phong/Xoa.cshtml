@@ -1,0 +1,33 @@
+﻿@model QuanLyKyTucXa.Models.Phong
+@{
+    ViewData["Title"] = "Xoa Phong";
+    Layout = "_BoCuc";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-5">
+        <div class="card shadow-sm border-danger">
+            <div class="card-header bg-danger text-white">
+                <h5 class="mb-0">Xac Nhan Xoa Phong</h5>
+            </div>
+            <div class="card-body">
+                <p class="text-danger">Ban co chac chan muon xoa phong nay khong?</p>
+                <dl class="row">
+                    <dt class="col-sm-5">Ma Phong</dt>
+                    <dd class="col-sm-7">@Model.MaPhong</dd>
+                    <dt class="col-sm-5">Tang</dt>
+                    <dd class="col-sm-7">Tang @Model.Tang</dd>
+                    <dt class="col-sm-5">Suc Chua</dt>
+                    <dd class="col-sm-7">@Model.SucChua nguoi</dd>
+                </dl>
+            </div>
+            <div class="card-footer d-flex gap-2">
+                <form asp-action="Xoa" asp-route-id="@Model.Id" method="post">
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="btn btn-danger">Xac Nhan Xoa</button>
+                </form>
+                <a asp-action="Index" class="btn btn-secondary">Huy</a>
+            </div>
+        </div>
+    </div>
+</div>

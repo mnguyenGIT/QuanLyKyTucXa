@@ -1,0 +1,62 @@
+﻿@model QuanLyKyTucXa.ViewModels.SinhVienVM
+@{
+    ViewData["Title"] = "Them Sinh Vien";
+    Layout = "_BoCuc";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-7">
+        <div class="card shadow-sm">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">Them Sinh Vien Moi</h5>
+            </div>
+            <div class="card-body">
+                <form asp-action="ThemMoi" method="post">
+                    @Html.AntiForgeryToken()
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label asp-for="MaSV" class="form-label">Ma Sinh Vien *</label>
+                            <input asp-for="MaSV" class="form-control" placeholder="VD: SV001" />
+                            <span asp-validation-for="MaSV" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="HoTen" class="form-label">Ho Ten *</label>
+                            <input asp-for="HoTen" class="form-control" placeholder="Nguyen Van A" />
+                            <span asp-validation-for="HoTen" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label asp-for="Lop" class="form-label">Lop *</label>
+                            <input asp-for="Lop" class="form-control" placeholder="VD: CNTT2023" />
+                            <span asp-validation-for="Lop" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="Khoa" class="form-label">Khoa</label>
+                            <input asp-for="Khoa" class="form-control" placeholder="VD: Cong Nghe Thong Tin" />
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label asp-for="SoDienThoai" class="form-label">So Dien Thoai</label>
+                            <input asp-for="SoDienThoai" class="form-control" placeholder="0912345678" />
+                            <span asp-validation-for="SoDienThoai" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="DiaChi" class="form-label">Dia Chi</label>
+                            <input asp-for="DiaChi" class="form-control" placeholder="Dia chi thuong tru" />
+                        </div>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary">Luu</button>
+                        <a asp-action="Index" class="btn btn-secondary">Huy</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

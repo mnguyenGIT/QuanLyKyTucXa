@@ -1,0 +1,64 @@
+﻿@model List<QuanLyKyTucXa.Models.NguoiDung>
+@{
+    ViewData["Title"] = "Danh Sach Tai Khoan";
+    Layout = "_BoCuc";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h4>Danh Sach Tai Khoan</h4>
+    <a asp-action="TaoTaiKhoan" class="btn btn-primary">+ Tao Tai Khoan</a>
+</div>
+
+@if (TempData["ThanhCong"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show">
+        @TempData["ThanhCong"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+<div class="card">
+    <div class="card-body p-0">
+        <table class="table table-hover mb-0">
+            <thead class="table-primary">
+                <tr>
+                    <th>Email</th>
+                    <th>Ho Ten</th>
+                    <th>Sinh Vien Lien Ket</th>
+                    <th>Trang Thai</th>
+                    <th class="text-center">Thao Tac</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var u in Model)
+                {
+                    <tr>
+                        <td>@u.Email</td>
+                        <td>@u.HoTen</td>
+                        <td>@(u.SinhVien?.HoTen ?? "-")</td>
+                        <td>
+                            @if (u.IsActive)
+                            {
+                                <span class="badge bg-success">Hoat Dong</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-secondary">Da Khoa</span>
+                            }
+                        </td>
+                        <td class="text-center">
+                            <form asp-action="KhoaTaiKhoan" method="post" class="d-inline">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="id" value="@u.Id" />
+                                <button type="submit" class="btn btn-sm @(u.IsActive ? "btn-warning" : "btn-success")"
+                                        onclick="return confirm('@(u.IsActive ? "Khoa" : "Mo khoa") tai khoan nay?')">
+                                    @(u.IsActive ? "Khoa" : "Mo Khoa")
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

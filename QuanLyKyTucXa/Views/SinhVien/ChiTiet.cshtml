@@ -1,0 +1,43 @@
+﻿@model QuanLyKyTucXa.Models.SinhVien
+@{
+    ViewData["Title"] = "Chi Tiet Sinh Vien";
+    Layout = "_BoCuc";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-7">
+        <div class="card shadow-sm">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0">Chi Tiet Sinh Vien</h5>
+            </div>
+            <div class="card-body">
+                <dl class="row">
+                    <dt class="col-sm-4">Ma Sinh Vien</dt>
+                    <dd class="col-sm-8">@Model.MaSV</dd>
+
+                    <dt class="col-sm-4">Ho Ten</dt>
+                    <dd class="col-sm-8">@Model.HoTen</dd>
+
+                    <dt class="col-sm-4">Lop</dt>
+                    <dd class="col-sm-8">@Model.Lop</dd>
+
+                    <dt class="col-sm-4">Khoa</dt>
+                    <dd class="col-sm-8">@(Model.Khoa ?? "-")</dd>
+
+                    <dt class="col-sm-4">So Dien Thoai</dt>
+                    <dd class="col-sm-8">@(Model.SoDienThoai ?? "-")</dd>
+
+                    <dt class="col-sm-4">Dia Chi</dt>
+                    <dd class="col-sm-8">@(Model.DiaChi ?? "-")</dd>
+
+                    <dt class="col-sm-4">Ngay Tao</dt>
+                    <dd class="col-sm-8">@Model.NgayTao.ToString("dd/MM/yyyy HH:mm")</dd>
+                </dl>
+            </div>
+            <div class="card-footer d-flex gap-2">
+                <a asp-action="ChinhSua" asp-route-id="@Model.Id" class="btn btn-warning">Chinh Sua</a>
+                <a asp-action="Index" class="btn btn-secondary">Quay Lai</a>
+            </div>
+        </div>
+    </div>
+</div>
